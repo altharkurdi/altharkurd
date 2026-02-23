@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ئارسەر گەیمینگ- دابەزاندن و ژێرنووسی یاریەکان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* هەموو CSS لە فایلی تاک */
+        :root {
+            --primary: #1a0a2e;
+            --secondary: #2d1b69;
+            --accent: #ff6b00;
+            --accent-light: #ff8b33;
+            --accent-dark: #e55a00;
+            --light: #f5f5f5;
+            --dark: #0f0a1a;
+            --gray: #2a2a3c;
+            --light-gray: #4a4a5e;
+            --text: #e0e0e0;
+            --text-light: #b0b0c0;
+            --success: #00c853;
+            --warning: #ffab00;
+            --danger: #ff3d00;
+            --admin-primary: #0d1b2a;
+            --admin-accent: #ff9e00;
+            --admin-danger: #e63946;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+        
+        /* پەڕەی چوونەژوورەوە */
+        .auth-page {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 10px;
+        }
+        
+        .auth-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 15px;
+            width: 90%;
+            max-width: 380px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.6);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .auth-header i {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .auth-header h1 {
+            font-size: 1rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .auth-header h1 span {
+            color: var(--accent);
+        }
+        
+        .auth-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 10px 10px;
+            background-color: transparent;
+            color: var(--text);
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 650;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .auth-tab.active {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgb(255, 255, 255);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .form-group label i {
+            color: var(--accent);
+            width: 10px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 5px 5px;
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: rgb(227, 187, 145);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .form-group input::placeholder {
+            color: #999;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+        
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .auth-btn:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* پەڕەی سەرەکی (شاردراوە لە سەرەتادا) */
+        .main-page {
+            display: none;
+        }
+        
+        /* هێدەر */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover i {
+            transform: rotate(15deg);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            background-color: rgba(255, 107, 0, 0.1);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -5px;
+            right: 0;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+        
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(251, 0, 0, 0.2);
+        }
+        
+        .user-profile:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .user-level {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 220px;
+            background-color: rgba(26, 10, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 15px 0;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            display: none;
+            z-index: 1001;
+        }
+        
+        .user-profile:hover .user-dropdown {
+            display: block;
+        }
+        
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .user-dropdown a:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--accent);
+            padding-right: 25px;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+        }
+        
+        /* سەرەکی */
+        .hero {
+            background: linear-gradient(rgba(26, 10, 46, 0.9), rgba(45, 27, 105, 0.8)), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 80px;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #ddd;
+        }
+        
+        .search-bar {
+            max-width: 700px;
+            margin: 40px auto 0;
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 20px 30px;
+            background-color: transparent;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .search-bar input::placeholder {
+            color: #aaa;
+        }
+        
+        .search-bar button {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 0 35px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px 20px;
+            border-radius: 15px;
+            min-width: 160px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-item i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        
+        /* بەشەکان */
+        .platforms, .games, .download-section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to left, var(--accent), var(--accent-light));
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 5px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 1.2rem;
+        }
+        
+        .platform-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+        }
+        
+        .platform-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent);
+        }
+        
+        .platform-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .platform-content {
+            padding: 30px 25px;
+        }
+        
+        .platform-content h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .platform-content p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .btn-platform {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 0;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .btn-platform:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        /* یاریەکان */
+        .games {
+            background-color: rgba(42, 10, 74, 0.2);
+            border-radius: 40px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .game-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .game-img {
+            height: 200px;
+            background-color: #444;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .game-content {
+            padding: 25px;
+        }
+        
+        .game-content h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .btn-download {
+            display: block;
+            text-align: center;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 12px 0;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .btn-download:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        /* فۇتەر */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 80px 0 30px;
+            margin-top: 100px;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: 0;
+            right: 0;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+            padding-right: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* پەڕەی چوونەژوورەوەی ئەدمین */
+        .admin-auth-page {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--admin-primary), #1b263b);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+        
+        .admin-auth-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--admin-accent);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        
+        .admin-auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .admin-auth-header i {
+            font-size: 4rem;
+            color: var(--admin-accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .admin-auth-header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .admin-auth-header h1 span {
+            color: var(--admin-accent);
+        }
+        
+        .admin-auth-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--admin-accent), #ffb74d);
+            color: var(--admin-primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        /* داشبۆڕدی ئەدمین */
+        .admin-dashboard {
+            display: none;
+            min-height: 100vh;
+            background-color: var(--admin-primary);
+        }
+        
+        .admin-header {
+            background-color: #1b263b;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--admin-accent);
+        }
+        
+        .admin-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .admin-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .admin-logout-btn {
+            background-color: rgba(230, 57, 70, 0.2);
+            color: var(--admin-danger);
+            border: 1px solid rgba(230, 57, 70, 0.4);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-content {
+            padding: 30px;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .admin-stat-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-table-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admin-table th {
+            padding: 18px 20px;
+            text-align: right;
+            color: var(--admin-accent);
+            font-weight: 700;
+            background-color: rgba(255, 158, 0, 0.1);
+        }
+        
+        .admin-table td {
+            padding: 15px 20px;
+            color: var(--text);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .action-btn.delete {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        /* ئاگاداری */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background-color: rgba(0, 200, 83, 0.9);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 9999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+        
+        /* وەشانی مۆبایل */
+        @media (max-width: 768px) {
+            .auth-container, .admin-auth-container {
+                padding: 30px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+            
+            .search-bar input, .search-bar button {
+                width: 100%;
+                border-radius: 0;
+                padding: 18px 25px;
+            }
+            
+            .platform-cards, .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- پەڕەی چوونەژوورەوە -->
+    <div class="auth-page" id="authPage">
+        <div class="auth-container">
+            <div class="auth-header">
+                <i class="fas fa-gamepad"></i>
+                <h1>ئارسەر<span>گەیمینگ</span></h1>
+                <p>تکایە چوونەژوورەوە بکە یان خۆتۆمار بکە بۆ چوونە ناو وێبسایتەکە</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">چوونەژوورەوە</button>
+                <button class="auth-tab" data-tab="signup">خۆتۆمارکردن</button>
+            </div>
+            
+            <!-- فۆرمی چوونەژوورەوە -->
+            <div class="auth-form active" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> ئیمەیڵ</label>
+                    <input type="email" id="loginEmail" placeholder="ئیمەیڵەکەت بنووسە">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> وشەی نهێنی</label>
+                    <input type="password" id="loginPassword" placeholder="وشەی نهێنییەکەت بنووسە">
+                    <button type="button" class="toggle-password" id="toggleLoginPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>لە بیرت بمێنێتەوە</span>
+                    </label>
+                    <a href="#" class="forgot-password">وشەی نهێنیت لەبیرکردووە؟</a>
+                </div>
+                
+                <button class="auth-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> چوونەژوورەوە
+                </button>
+                
+                <div class="auth-footer">
+                    <p>بەشی <a href="#" id="adminLoginLink" style="color: var(--accent); font-weight: 600;">ئەدمین</a> بۆ بەڕێوەبەران</p>
+                    <p>بۆ ئادمینانی سێرڤەری ئارسەر گەیمینگ.</p>
+                </div>
+            </div>
+            
+            <!-- فۆرمی خۆتۆمارکردن -->
+            <div class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName"><i class="fas fa-user"></i> ناو</label>
+                    <input type="text" id="signupName" placeholder="ناوی تەواوت بنووسە">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail"><i class="fas fa-envelope"></i> ئیمەیڵ</label>
+                    <input type="email" id="signupEmail" placeholder="ئیمەیڵەکەت بنووسە">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword"><i class="fas fa-lock"></i> وشەی نهێنی</label>
+                    <input type="password" id="signupPassword" placeholder="وشەی نهێنی دروست بکە">
+                    <button type="button" class="toggle-password" id="toggleSignupPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="platformPreference"><i class="fas fa-gamepad"></i> پلاتفۆرمی دڵخواز</label>
+                    <select id="platformPreference">
+                        <option value="">پلاتفۆرمی دڵخوازت هەڵبژێرە</option>
+                        <option value="pc">کۆمپیوتەر</option>
+                        <option value="mobile">مۆبایل</option>
+                         <option value="mobile">Xbox</option>
+                          <option value="mobile">PS5</option>
+                           <option value="mobile">PS4</option>
+                        <option value="both">هەردووکیان</option>
+                    </select>
+                </div>
+                
+                <button class="auth-btn" id="signupBtn">
+                    <i class="fas fa-user-plus"></i> خۆتۆمارکردن
+                </button>
+                
+                <div class="auth-footer">
+                    <p>بەشی <a href="#" id="adminLoginLink2" style="color: var(--accent); font-weight: 600;">ئەدمین</a> بۆ بەڕێوەبەران</p>
+                    <p>ئارسەر گەیمینگ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- پەڕەی سەرەکی -->
+    <div class="main-page" id="mainPage">
+        <!-- هێدەر -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-gamepad"></i>
+                        <h1>ئارسەر<span>گەیمینگ</span></h1>
+                    </div>
+                    
+                    <nav>
+                        <ul>
+                            <li><a href="#" class="active">سەرەکی</a></li>
+                            <li><a href="#platforms">پلاتفۆرمەکان</a></li>
+                            <li><a href="#games">یاریەکان</a></li>
+                            <li><a href="#download">دابەزاندنەکان</a></li>
+                            <li><a href="#contact">پەیوەندیمان</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">کاربەر</span>
+                            <span class="user-level">ئاست: <span id="userLevel">١</span></span>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#"><i class="fas fa-user-circle"></i> پرۆفایل</a>
+                            <a href="#"><i class="fas fa-download"></i> دابەزاندنەکانم</a>
+                            <a href="#" id="adminAccessLink"><i class="fas fa-crown"></i> بەشی ئەدمین</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> چوونەدەرەوە</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- سەرەکی -->
+        <section class="hero">
+            <div class="container">
+                <h2>بەخێربێیت <span id="welcomeUserName">کاربەر</span>!</h2>
+                <p>گەورەترین کۆگای یارییەکان بۆ هەموو پلاتفۆرمەکان، دابەزاندنی خێرا و ژێرنووسی کوردی یاریەکان</p>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="گەڕان بە ناوی یاری...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-download"></i>
+                        <h3 id="userDownloads">٠</h3>
+                        <p>دابەزاندنەکانت</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>١٬٢٣٤</h3>
+                        <p>یاری</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <h3>٨٬٩٦٥</h3>
+                        <p>بەکارهێنەران</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-closed-captioning"></i>
+                        <h3>٤٬٣٢١</h3>
+                        <p>ژێرنووس</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- پلاتفۆرمەکان -->
+        <section class="platforms" id="platforms">
+            <div class="container">
+                <div class="section-title">
+                    <h2>پلاتفۆرمەکان</h2>
+                    <p>یارییەکان بۆ هەموو جۆرە ئامێرێک دابەزێنە، ئێمە هەموو جۆرە پلاتفۆرمێکمان دابینکردووە</p>
+                </div>
+                
+                <div class="platform-cards">
+                    <!-- کۆمپیوتەر -->
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="platform-content">
+                            <h3>کۆمپیوتەر/لاپتۆپ</h3>
+                            <p>یارییەکانی کۆمپیوتەر بۆ ویندۆز و ماک و لینوکس، دابەزاندنی ڕاستەوخۆ</p>
+                            <a href="#" class="btn-platform">بینینی یاریەکان</a>
+                        </div>
+                    </div>
+                    
+                    <!-- ئایفۆن -->
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="platform-content">
+                            <h3>ئایفۆن</h3>
+                            <p>یارییەکانی ئایفۆن و ئایپاد، دابەزاندنی ئەپ و یارییەکان</p>
+                            <a href="#" class="btn-platform">بینینی یاریەکان</a>
+                        </div>
+                    </div>
+                    
+                    <!-- ئەندرۆید -->
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-android"></i>
+                        </div>
+                        <div class="platform-content">
+                            <h3>ئەندرۆید</h3>
+                            <p>یارییەکانی ئەندرۆید بۆ هەموو جۆرە مۆبایلێک، دابەزاندنی APK</p>
+                            <a href="#" class="btn-platform">بینینی یاریەکان</a>
+                        </div>
+                    </div>
+                    
+                    <!-- ژێرنووس -->
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fas fa-closed-captioning"></i>
+                        </div>
+                        <div class="platform-content">
+                            <h3>ژێرنووسەکان</h3>
+                            <p>ژێرنووسی یاریەکان بە زمانە جیاجیاکان، کوردی و عەرەبی و فارسی و...</p>
+                            <a href="#" class="btn-platform">بینینی ژێرنووسەکان</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- یاریەکان -->
+        <section class="games" id="games">
+            <div class="container">
+                <div class="section-title">
+                    <h2>یاریەکان</h2>
+                    <p>نوێترین و باشترین یاریەکان بۆ هەموو پلاتفۆرمەکان</p>
+                </div>
+                
+                <div class="games-grid">
+                    <!-- یاری ١ -->
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://wallpapercave.com/wp/wp3770487.jpg');"></div>
+                        <div class="game-content">
+                            <h4>red dead redemption 2</h4>
+                            <div class="game-meta">
+                                <span><i class="fas fa-laptop"></i> کۆمپیوتەر</span>
+                                <span><i class="fas fa-hdd"></i> 116.2GB</span>
+                                <span><i class="fas fa-star"></i> 4.8</span>
+                            </div>
+                            <a href="#" class="btn-download">دابەزاندن <i class="fas fa-download"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- یاری ٢ -->
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://wallpapercave.com/w400/wp3660596.jpg');"></div>
+                        <div class="game-content">
+                            <h4>red dead redemption 2 </h4>
+                            <div class="game-meta">
+                                <span><i class="fas fa-mobile-alt"></i> PC Apple</span>
+                                <span><i class="fas fa-hdd"></i> 16GB</span>
+                                <span><i class="fas fa-star"></i> 4.5</span>
+                            </div>
+                            <a href="#" class="btn-download">دابەزاندن <i class="fas fa-download"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- یاری ٣ -->
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://images4.alphacoders.com/122/thumb-1920-1223245.png');"></div>
+                        <div class="game-content">
+                            <h4>red dead redemption 2 </h4>
+                            <div class="game-meta">
+                                <span><i class="fab fa-android"></i> ئەندرۆید</span>
+                                <span><i class="fas fa-hdd"></i> 31.9GB</span>
+                                <span><i class="fas fa-star"></i> 4.7</span>
+                            </div>
+                            <a href="#" class="btn-download">دابەزاندن <i class="fas fa-download"></i></a>
+                        </div>
+                    </div>
+                     
+                    <!-- یاری ٤ -->
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://images4.alphacoders.com/122/thumb-1920-1223245.png');"></div>
+                        <div class="game-content">
+                            <h4>red dead redemption 2 </h4>
+                            <div class="game-meta">
+                                <span><i class="fab fa-android"></i> ئایپات</span>
+                                <span><i class="fas fa-hdd"></i> 13.5GB</span>
+                                <span><i class="fas fa-star"></i> 4.7</span>
+                            </div>
+                            <a href="#" class="btn-download">دابەزاندن <i class="fas fa-download"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- یاری ٥ -->
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80');"></div>
+                        <div class="game-content">
+                            <h4>red dead redemption 2</h4>
+                            <div class="game-meta">
+                                <span><i class="fas fa-laptop"></i> ئایفۆن</span>
+                                <span><i class="fas fa-hdd"></i> 25.8GB</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <a href="#" class="btn-download">دابەزاندن <i class="fas fa-download"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- یاری ٦ -->
+                    <div class="game-card">
+                        <div class="game-img" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.sRgxML6ekH0f704fJiqTIQHaDt?rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+                        <div class="game-content">
+                            <h4>red dead redemption 2</h4>
+                            <div class="game-meta">
+                                <span><i class="fas fa-laptop"></i> مۆدی یاری</span>
+                                <span><i class="fas fa-hdd"></i> 2.6GB</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <a href="#" class="btn-download">دابەزاندن <i class="fas fa-download"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- فۇتەر -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-content">
+                    <!-- کۆلەم ١ -->
+                    <div class="footer-column">
+                        <h3>ئارسەر گەیمینگ-</h3>
+                        <p>سەرچاوەی سەرەکی یاریەکان بۆ هەموو پلاتفۆرمەکان، دابەزاندنی خێرا و ژێرنووسی کوردی یاریەکان.</p>
+                    </div>
+                    
+                    <!-- کۆلەم ٢ -->
+                    <div class="footer-column">
+                        <h3>بەستەرەکان</h3>
+                        <ul>
+                            <li><a href="#">سەرەکی</a></li>
+                            <li><a href="#platforms">پلاتفۆرمەکان</a></li>
+                            <li><a href="#games">یاریەکان</a></li>
+                            <li><a href="#download">دابەزاندنەکان</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- کۆلەم ٣ -->
+                    <div class="footer-column">
+                        <h3>پەیوەندیمان</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> هەولێر, کوردستان</li>
+                            <li><i class="fas fa-envelope"></i> altharmorgan99@gmail.com</li>
+                            <li><i class="fas fa-phone"></i> +964 750 ******</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>© 2026 ئارسەر گەیمینگ. هەموو مافەکان پارێزراون. | دروستکراوە لەگەڵ ❤️ بۆ یاریزانەکانی کوردستان</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- پەڕەی چوونەژوورەوەی ئەدمین -->
+    <div class="admin-auth-page" id="adminAuthPage">
+        <div class="admin-auth-container">
+            <div class="admin-auth-header">
+                <i class="fas fa-crown"></i>
+                <h1>بەشی <span>ئەدمین</span></h1>
+                <p>تکایە چوونەژوورەوە بکە بۆ چوونە ناو بەشی بەڕێوەبەری</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="adminUsername"><i class="fas fa-user-shield"></i> ناوی بەکارهێنەری ئەدمین</label>
+                <input type="text" id="adminUsername" placeholder="ناوی بەکارهێنەری ئەدمین">
+            </div>
+            
+            <div class="form-group">
+                <label for="adminPassword"><i class="fas fa-key"></i> وشەی نهێنی ئەدمین</label>
+                <input type="password" id="adminPassword" placeholder="وشەی نهێنی ئەدمین">
+            </div>
+            
+            <button class="admin-auth-btn" id="adminLoginBtn">
+                <i class="fas fa-sign-in-alt"></i> چوونەژوورەوەی ئەدمین
+            </button>
+            
+            <div class="auth-footer">
+                <a href="#" id="backToUserLogin" style="color: var(--admin-accent); font-weight: 600;">گەڕانەوە بۆ چوونەژوورەوەی بەکارهێنەر</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- داشبۆڕدی ئەدمین -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <header class="admin-header">
+            <div class="container">
+                <div class="admin-header-content">
+                    <div class="logo">
+                        <i class="fas fa-crown"></i>
+                        <h1>ئەدمین<span>گەیمینگ</span></h1>
+                    </div>
+                    
+                    <div class="admin-user-info">
+                        <span>بەڕێوەبەر: <span id="adminDisplayName">ئەدمین</span></span>
+                        <button class="admin-logout-btn" id="adminLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> چوونەدەرەوە
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="admin-content">
+            <h2 style="color: white; margin-bottom: 30px;">بەڕێوەبردنی بەکارهێنەران</h2>
+            
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <h3 style="color: var(--admin-accent); margin-bottom: 15px;">کۆی گشتی بەکارهێنەران</h3>
+                    <div class="admin-stat-value" style="font-size: 2.5rem; color: white;" id="totalUsers">٠</div>
+                </div>
+                
+                <div class="admin-stat-card">
+                    <h3 style="color: var(--admin-accent); margin-bottom: 15px;">بەکارهێنەری چالاک</h3>
+                    <div class="admin-stat-value" style="font-size: 2.5rem; color: white;" id="activeUsers">٠</div>
+                </div>
+                
+                <div class="admin-stat-card">
+                    <h3 style="color: var(--admin-accent); margin-bottom: 15px;">کۆی دابەزاندنەکان</h3>
+                    <div class="admin-stat-value" style="font-size: 2.5rem; color: white;" id="totalDownloads">٠</div>
+                </div>
+            </div>
+            
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ناو</th>
+                            <th>ئیمەیڵ</th>
+                            <th>بەرواری خۆتۆمارکردن</th>
+                            <th>دابەزاندن</th>
+                            <th>کارەکان</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersTable">
+                        <!-- ڕیزەکان لێرە دێن بە دەنگی جاڤاسکریپت -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <button id="refreshUsersBtn" style="background-color: var(--admin-accent); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                    <i class="fas fa-sync-alt"></i> نوێکردنەوەی لیستی بەکارهێنەران
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // هەموو جاڤاسکریپت لە فایلی تاک
+        
+        // پەڕەکان
+        const authPage = document.getElementById('authPage');
+        const mainPage = document.getElementById('mainPage');
+        const adminAuthPage = document.getElementById('adminAuthPage');
+        const adminDashboard = document.getElementById('adminDashboard');
+        
+        // چوونەژوورەوەی بەکارهێنەر
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // چوونەژوورەوەی ئەدمین
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        const adminLoginLinks = document.querySelectorAll('#adminLoginLink, #adminLoginLink2');
+        const backToUserLogin = document.getElementById('backToUserLogin');
+        const adminAccessLink = document.getElementById('adminAccessLink');
+        
+        // زانیاری بەکارهێنەر
+        const userName = document.getElementById('userName');
+        const welcomeUserName = document.getElementById('welcomeUserName');
+        const userLevel = document.getElementById('userLevel');
+        const userDownloads = document.getElementById('userDownloads');
+        
+        // تابەکانی چوونەژوورەوە
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        
+        // تۆگڵی وشەی نهێنی
+        const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+        const toggleSignupPassword = document.getElementById('toggleSignupPassword');
+        
+        // خشتەی ئەدمین
+        const adminUsersTable = document.getElementById('adminUsersTable');
+        const refreshUsersBtn = document.getElementById('refreshUsersBtn');
+        const totalUsers = document.getElementById('totalUsers');
+        const activeUsers = document.getElementById('activeUsers');
+        const totalDownloads = document.getElementById('totalDownloads');
+        
+        // سەرەتا پەڕەی چوونەژوورەوە دەبینرێت
+        window.addEventListener('load', function() {
+            checkLoginStatus();
+            checkAdminLoginStatus();
+        });
+        
+        // تابەکانی چوونەژوورەوە
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // لابردنی چالاکی
+                authTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // نیشاندانی فۆرمی ڕاستەقینە
+                loginForm.classList.remove('active');
+                signupForm.classList.remove('active');
+                document.getElementById(tabId + 'Form').classList.add('active');
+            });
+        });
+        
+        // تۆگڵی بینینی وشەی نهێنی
+        toggleLoginPassword?.addEventListener('click', function() {
+            const passwordField = document.getElementById('loginPassword');
+            togglePasswordVisibility(passwordField, this);
+        });
+        
+        toggleSignupPassword?.addEventListener('click', function() {
+            const passwordField = document.getElementById('signupPassword');
+            togglePasswordVisibility(passwordField, this);
+        });
+        
+        function togglePasswordVisibility(passwordField, toggleButton) {
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleButton.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                passwordField.type = 'password';
+                toggleButton.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+        
+        // چوونەژوورەوەی بەکارهێنەر
+        loginBtn?.addEventListener('click', function() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (email && password) {
+                // دروستکردنی بەکارهێنەر
+                const user = {
+                    name: email.split('@')[0],
+                    email: email,
+                    joinedDate: new Date().toLocaleDateString('ku'),
+                    downloads: 0,
+                    level: 1
+                };
+                
+                // تۆمارکردنی بەکارهێنەر
+                localStorage.setItem('current_user', JSON.stringify(user));
+                localStorage.setItem('is_logged_in', 'true');
+                
+                // چوونە ناو وێبسایت
+                loginUser(user);
+                showNotification('بەخێربێیت! بە سەرکەوتوویی چوویتەژوورەوە.', 'success');
+            } else {
+                showNotification('تکایە هەموو خانەکان پڕ بکەرەوە.', 'error');
+            }
+        });
+        
+        // خۆتۆمارکردن
+        signupBtn?.addEventListener('click', function() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            const platform = document.getElementById('platformPreference').value;
+            
+            if (name && email && password && platform) {
+                // دروستکردنی بەکارهێنەر
+                const user = {
+                    name: name,
+                    email: email,
+                    platform: platform,
+                    joinedDate: new Date().toLocaleDateString('ku'),
+                    downloads: 0,
+                    level: 1,
+                    role: 'user'
+                };
+                
+                // تۆمارکردنی بەکارهێنەر
+                const userId = 'user_' + Date.now();
+                localStorage.setItem(userId, JSON.stringify(user));
+                localStorage.setItem('current_user', JSON.stringify(user));
+                localStorage.setItem('is_logged_in', 'true');
+                localStorage.setItem('current_user_id', userId);
+                
+                // چوونە ناو وێبسایت
+                loginUser(user);
+                showNotification('بەخێربێیت ' + name + '! بە سەرکەوتوویی خۆت تۆمارکرد.', 'success');
+            } else {
+                showNotification('تکایە هەموو خانەکان پڕ بکەرەوە.', 'error');
+            }
+        });
+        
+        // چوونەدەرەوەی بەکارهێنەر
+        logoutBtn?.addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('is_logged_in');
+            localStorage.removeItem('current_user');
+            authPage.style.display = 'flex';
+            mainPage.style.display = 'none';
+            showNotification('بە سەرکەوتوویی چوویتەدەرەوە.', 'info');
+        });
+        
+        // چوونەژوورەوەی ئەدمین
+        adminLoginLinks.forEach(link => {
+            link?.addEventListener('click', function(e) {
+                e.preventDefault();
+                authPage.style.display = 'none';
+                adminAuthPage.style.display = 'flex';
+            });
+        });
+        
+        backToUserLogin?.addEventListener('click', function(e) {
+            e.preventDefault();
+            adminAuthPage.style.display = 'none';
+            authPage.style.display = 'flex';
+        });
+        
+        adminLoginBtn?.addEventListener('click', function() {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            
+            // لە ڕیالییەتدا، ئەمە لەسەر سێرڤەر دەکرێت
+            // لێرە بۆ نمونە
+            if (username === 'admin' && password === 'eso2020eso2020') {
+                localStorage.setItem('is_admin_logged_in', 'true');
+                localStorage.setItem('admin_name', username);
+                
+                adminAuthPage.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                loadAdminDashboard();
+                showNotification('بەخێربێیت بەڕێوەبەر!', 'success');
+            } else {
+                showNotification('ناوی بەکارهێنەر یان وشەی نهێنی هەڵەیە.', 'error');
+            }
+        });
+        
+        // چوونەدەرەوەی ئەدمین
+        adminLogoutBtn?.addEventListener('click', function() {
+            localStorage.removeItem('is_admin_logged_in');
+            adminDashboard.style.display = 'none';
+            authPage.style.display = 'flex';
+            showNotification('بە سەرکەوتوویی لە بەشی ئەدمین چووتەدەرەوە.', 'info');
+        });
+        
+        // چوونە ناو بەشی ئەدمین لە ناوەڕۆکەوە
+        adminAccessLink?.addEventListener('click', function(e) {
+            e.preventDefault();
+            const isAdmin = localStorage.getItem('is_admin_logged_in');
+            
+            if (isAdmin === 'true') {
+                mainPage.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                loadAdminDashboard();
+            } else {
+                // پێویستە چوونەژوورەوەی ئەدمین بکات
+                mainPage.style.display = 'none';
+                adminAuthPage.style.display = 'flex';
+                showNotification('پێویستە چوونەژوورەوەی ئەدمین بکەیت.', 'warning');
+            }
+        });
+        
+        // پشکنینی چوونەژوورەوە
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('is_logged_in');
+            const userData = localStorage.getItem('current_user');
+            
+            if (isLoggedIn === 'true' && userData) {
+                const user = JSON.parse(userData);
+                loginUser(user);
+            }
+        }
+        
+        // پشکنینی چوونەژوورەوەی ئەدمین
+        function checkAdminLoginStatus() {
+            const isAdminLoggedIn = localStorage.getItem('is_admin_logged_in');
+            
+            if (isAdminLoggedIn === 'true') {
+                // ئەگەر ئەدمینە، نیشانی پەڕەی چوونەژوورەوە نا
+                authPage.style.display = 'none';
+                adminAuthPage.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                loadAdminDashboard();
+            }
+        }
+        
+        // چوونەژوورەوەی بەکارهێنەر
+        function loginUser(user) {
+            authPage.style.display = 'none';
+            mainPage.style.display = 'block';
+            
+            // نوێکردنەوەی زانیاری بەکارهێنەر
+            userName.textContent = user.name;
+            welcomeUserName.textContent = user.name;
+            userLevel.textContent = user.level;
+            userDownloads.textContent = user.downloads;
+        }
+        
+        // بارکردنی داشبۆڕدی ئەدمین
+        function loadAdminDashboard() {
+            // دەستکەوتنی هەموو بەکارهێنەرەکان
+            let allUsers = [];
+            let totalDownloadCount = 0;
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                
+                // گەڕان بەدوای بەکارهێنەرەکان (ناوەکان دەستپێدەکەن بە "user_")
+                if (key.startsWith('user_')) {
+                    try {
+                        const user = JSON.parse(localStorage.getItem(key));
+                        user.id = key;
+                        allUsers.push(user);
+                        
+                        // کۆکردنەوەی ژمارەی دابەزاندنەکان
+                        if (user.downloads) {
+                            totalDownloadCount += user.downloads;
+                        }
+                    } catch (e) {
+                        console.error('هەڵە لە خوێندنەوەی بەکارهێنەر:', key);
+                    }
+                }
+            }
+            
+            // نوێکردنەوەی ئامارەکان
+            totalUsers.textContent = allUsers.length;
+            activeUsers.textContent = allUsers.length; // لەم نمونەیەدا هەموو بەکارهێنەرەکان چالاکن
+            totalDownloads.textContent = totalDownloadCount;
+            
+            // نوێکردنەوەی خشتە
+            adminUsersTable.innerHTML = '';
+            
+            if (allUsers.length === 0) {
+                adminUsersTable.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-light);">
+                            هێشتا هیچ بەکارهێنەرێک تۆمار نەکراوە
+                        </td>
+                    </tr>
+                `;
+            } else {
+                allUsers.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.name || 'ناونەزانراو'}</td>
+                        <td>${user.email || '---'}</td>
+                        <td>${user.joinedDate || '---'}</td>
+                        <td>${user.downloads || 0}</td>
+                        <td>
+                            <div class="user-actions">
+                                <button class="action-btn delete" onclick="deleteUser('${user.id}', '${user.name || 'بەکارهێنەر'}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    adminUsersTable.appendChild(row);
+                });
+            }
+        }
+        
+        // سڕینەوەی بەکارهێنەر
+        window.deleteUser = function(userId, userName) {
+            if (confirm(`دڵنیایت دەتەوێت بەکارهێنەری "${userName}" بسڕیتەوە؟`)) {
+                localStorage.removeItem(userId);
+                
+                // ئەگەر ئەم بەکارهێنەرە خۆی ئێستا چوونەژوورەوە کردبێت
+                const currentUserId = localStorage.getItem('current_user_id');
+                if (currentUserId === userId) {
+                    localStorage.removeItem('is_logged_in');
+                    localStorage.removeItem('current_user');
+                    localStorage.removeItem('current_user_id');
+                }
+                
+                loadAdminDashboard();
+                showNotification(`بەکارهێنەری "${userName}" بە سەرکەوتوویی سڕدرایەوە.`, 'success');
+            }
+        };
+        
+        // دوگمەی نوێکردنەوەی لیست
+        refreshUsersBtn?.addEventListener('click', function() {
+            loadAdminDashboard();
+            showNotification('لیستی بەکارهێنەران نوێکرایەوە.', 'info');
+        });
+        
+        // زیادکردنی کارکردن بۆ دوگمەی دابەزاندن
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-download')) {
+                const isLoggedIn = localStorage.getItem('is_logged_in');
+                
+                if (isLoggedIn !== 'true') {
+                    e.preventDefault();
+                    showNotification('پێویستە چوونەژوورەوە بکەیت بۆ دابەزاندنی یاریەکان.', 'warning');
+                } else {
+                    // زیادکردنی ژمارەی دابەزاندنەکان
+                    const userData = localStorage.getItem('current_user');
+                    if (userData) {
+                        const user = JSON.parse(userData);
+                        user.downloads = (user.downloads || 0) + 1;
+                        
+                        // زیادکردنی ئاست بەپێی ژمارەی دابەزاندنەکان
+                        if (user.downloads >= 10) user.level = 2;
+                        if (user.downloads >= 25) user.level = 3;
+                        if (user.downloads >= 50) user.level = 4;
+                        if (user.downloads >= 100) user.level = 5;
+                        
+                        localStorage.setItem('current_user', JSON.stringify(user));
+                        
+                        // نوێکردنەوەی نمایش
+                        userDownloads.textContent = user.downloads;
+                        userLevel.textContent = user.level;
+                        
+                        showNotification('لە ئێستادا سێرڤەر ئەکتیڤ نییە، کاتێک ئەکتیڤ بوو ئۆتۆماتیک دادەبەزێت!', 'success');
+                    }
+                }
+            }
+        });
+        
+        // نیشاندانی ئاگاداری
+        function showNotification(message, type) {
+            // لابردنی ئاگاداری پێشوو
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // دروستکردنی ئاگاداری
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            // ڕەنگ بەپێی جۆر
+            if (type === 'success') {
+                notification.style.backgroundColor = 'rgba(0, 200, 83, 0.9)';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = 'rgba(255, 61, 0, 0.9)';
+            } else if (type === 'warning') {
+                notification.style.backgroundColor = 'rgba(255, 171, 0, 0.9)';
+            } else {
+                notification.style.backgroundColor = 'rgba(33, 150, 243, 0.9)';
+            }
+            
+            // نیشانە
+            let icon = 'fa-info-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+                <button style="background: none; border: none; color: white; cursor: pointer; margin-right: auto;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // کارکردنی دوگمەی داخستن
+            const closeBtn = notification.querySelector('button');
+            closeBtn.addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            document.body.appendChild(notification);
+            
+            // لابردنی خۆکارانە دوای 5 چرکە
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.remove();
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+        
+        // زیادکردنی کارکردن بۆ گەڕان
+        document.querySelector('.search-bar button')?.addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-bar input').value;
+            if (searchTerm.trim()) {
+                showNotification(`گەڕان بەدوای: ${searchTerm}`, 'info');
+            }
+        });
+        
+        document.querySelector('.search-bar input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-bar button').click();
+            }
+        });
+    </script>
+</body>
+</html>
